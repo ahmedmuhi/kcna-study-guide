@@ -86,10 +86,10 @@ Those are the four. Each one is a real thing that cloud native makes harder, and
 
 ## Where This Guide Goes Next
 
-The rest of this study guide is structured around the five domains of the KCNA exam. Kubernetes Fundamentals is the largest of them, about 46% of the material, and it's where we go from here. After that, the guide moves through container orchestration, cloud native architecture, observability and monitoring, and finally application delivery and DevOps. Each domain picks up one or more of the hard things we named in the last section and shows how the ecosystem actually addresses them.
+You’ve already started one of the four KCNA exam domains, Cloud Native Architecture. We’ll come back to it when we look at observability and the question we raised earlier. If a request passes through five services, how do you find the one that slowed it down?
 
-We start with Kubernetes because it's where the ideas in this article become concrete. The four traits we named, microservices, containers, orchestration, declarative APIs, are all ideas until you have a platform that embodies them. Kubernetes is that platform. It's the orchestrator that took over cloud native, not because it was first, but because the model it offers, describe the state you want and let the system make it true, turned out to be the right answer to the problems cloud native applications have.
+Next comes Kubernetes Fundamentals, the largest domain at 44% of the exam. We’ll start with [containers and images](https://iamachs.com/blog/docker/part-1-introduction-to-docker-core-concepts), then look at [how Kubernetes runs containers in Pods](https://iamachs.com/blog/kubernetes/part-1-introduction-journey-begins).
 
-The next article is the [introduction to Kubernetes](https://iamachs.com/blog/kubernetes/part-1-introduction-journey-begins). We'll look at what the platform actually is, how a cluster is structured, and how the pieces fit together. From there, we'll spend a while inside Kubernetes itself, pods, replica sets, networking, services, namespaces, config and secrets, the control plane, before widening out into the rest of the domains.
+In Container Orchestration, we’ll trace a request from a Service to a Pod. In Cloud Native Application Delivery, we’ll follow a release and look at what to check when a rollout fails.
 
-For now, you have the frame. Everything that follows fits inside it.
+The [study roadmap](../README.md) lists the readings and exam weights for all four domains.
