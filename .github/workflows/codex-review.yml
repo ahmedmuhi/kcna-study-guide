@@ -1,0 +1,113 @@
+name: Codex review status
+
+# Use trusted base-branch code only. Never check out or execute the PR.
+# Run manually with the PR number after resolving threads without a new push.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to recheck
+        required: true
+        type: number
+
+permissions:
+  pull-requests: read
+  issues: read
+  statuses: write
+
+jobs:
+  report:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && github.event.comment.user.id == 199175422)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: codex-review-${{ github.event.issue.number || github.event.number || inputs.pr }}
+      cancel-in-progress: false
+    steps:
+      - name: Report Codex reviews on the latest PR commit
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.issue.number || github.event.number || inputs.pr }}
+        run: |
+          import json, os, re, subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          number = int(os.environ["PR_NUMBER"])
+          context = "Codex review"
+          bot = "chatgpt-codex-connector"
+          base = f"repos/{repo}"
+
+          def api(*args):
+              return json.loads(subprocess.check_output(["gh", "api", *args]))
+
+          def publish(state, message):
+              print(f"{state} - {message}")
+              api(f"{base}/statuses/{sha}", "-f", f"state={state}", "-f", f"context={context}",
+                  "-f", f"description={message}", "-f", f"target_url=https://github.com/{repo}/pull/{number}")
+
+          def has_open_threads():
+              query = """query($owner:String!, $name:String!, $number:Int!, $endCursor:String) {
+                repository(owner:$owner, name:$name) {
+                  pullRequest(number:$number) {
+                    reviewThreads(first:100, after:$endCursor) {
+                      pageInfo { hasNextPage endCursor }
+                      nodes { isResolved comments(first:1) { nodes { author { login } } } }
+                    }
+                  }
+                }
+              }"""
+              owner, name = repo.split("/")
+              pages = api("graphql", "--paginate", "--slurp", "-f", f"query={query}",
+                          "-f", f"owner={owner}", "-f", f"name={name}", "-F", f"number={number}")
+              for page in pages:
+                  for thread in page["data"]["repository"]["pullRequest"]["reviewThreads"]["nodes"]:
+                      first = thread["comments"]["nodes"][0]
+                      if not thread["isResolved"] and (first["author"] or {}).get("login") == bot:
+                          return True
+              return False
+
+          def evaluate():
+              pages = api(f"{base}/issues/{number}/comments?per_page=100", "--paginate", "--slurp")
+              summaries = [c["body"] for page in pages for c in page
+                           if c["user"]["id"] == 199175422 and c["user"]["login"] == bot + "[bot]"
+                           and c["body"].startswith("<!-- codex-pull-request-review-summary -->")]
+              if len(summaries) != 1:
+                  return "pending", "Waiting for a unique Codex review summary"
+              markers = re.findall(r"<!-- codex-review-state:v1 (.+?) -->", summaries[0])
+              if len(markers) != 1:
+                  return "error", "Unrecognized Codex summary format"
+              reviews = json.loads(markers[0])
+              for key in ("code_review", "security_review"):
+                  review = reviews[key]
+                  label = key.replace("_", " ")
+                  if review["commit_sha"] != sha or review["status"] != "completed":
+                      return "pending", f"Waiting for Codex {label} on {sha[:7]}"
+                  unresolved = review["has_unresolved_findings"]
+                  if unresolved is True:
+                      return "failure", f"Unresolved {label} findings. Resolve and request another review."
+                  # Security summaries currently use null for both finding flags.
+                  if unresolved is not False and not (
+                      key == "security_review" and unresolved is None and review["has_any_findings"] is None
+                  ):
+                      return "error", f"Unknown {label} findings status"
+              if has_open_threads():
+                  return "failure", "Resolve open Codex threads, then rerun this workflow"
+              return "success", "Both reviews completed for this commit with no open Codex findings"
+
+          pr = api(f"{base}/pulls/{number}")
+          sha = pr["head"]["sha"]
+          if pr["state"] == "open" and pr["base"]["ref"] == pr["base"]["repo"]["default_branch"]:
+              publish("pending", "Checking Codex review status")
+              publish(*evaluate())
+          elif pr["state"] == "closed" and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+              state, message = evaluate()
+              print(f"Closed PR, read only - {state} - {message}")
+              if state != "success":
+                  raise SystemExit(1)
