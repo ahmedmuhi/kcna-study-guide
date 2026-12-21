@@ -1,22 +1,14 @@
 # KCNA Exam Companion: Your Path to Kubernetes Certification
 
-**Ready to prove your cloud native knowledge and boost your career?** This complete, no-fluff study companion will take you from Kubernetes novice to KCNA certified.
+A free, self-paced study guide for the Kubernetes and Cloud Native Associate (KCNA) exam.
 
 Built by Ahmed Muhi (👋 hi!), a cloud native practitioner who wanted a better, focused way to prepare—and is now sharing it openly to help others succeed.
-
-> This is not just a list of links. This README **is your roadmap**. Follow it from top to bottom, and you'll have everything you need to confidently pass the KCNA exam.
 
 ---
 
 ## 🎯 What This Is
 
-A self-paced, open-source study guide designed to:
-- **Help you pass** the KCNA exam with confidence (75% passing score)
-- **Focus only on what matters** (based on the CNCF exam blueprint)
-- **Build practical knowledge** through curated resources and hands-on exercises
-- **Track your progress** through clear phases aligned with exam domains
-
-> 🧭 This README includes the full study plan — no folder-hunting required.
+The roadmap groups articles and hands-on exercises by exam domain. The guide is still in progress. Each domain lists topics you’ll need to study elsewhere.
 
 ---
 
@@ -35,116 +27,83 @@ A self-paced, open-source study guide designed to:
 | Career Impact        | Entry-level positions, DevOps teams, Platform teams  |
 
 📄 [Official Exam Site](https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/)  
-📄 [Official Curriculum PDF](https://github.com/cncf/curriculum/blob/master/KCNA_Curriculum.pdf)
+📄 [Official Curriculum PDF](https://github.com/cncf/curriculum/blob/main/KCNA_Curriculum.pdf)
 
 ---
 
 ## 🗺️ Your Learning Journey
 
-**Estimated Total Study Time: 25-30 hours**
+Plan for **25–30 hours** of study. The exam weights come from the [CNCF curriculum](https://github.com/cncf/curriculum/blob/main/kcna/README.md). The hours are suggestions. Spend more time on the topics you find difficult.
 
-| Domain                        | Weight | Est. Study Time | Coverage Status |
-|------------------------------|--------|----------------|-----------------|
-| Kubernetes Fundamentals      | 46%    | 10-12 hours    | 🟡 In Progress   |
-| Container Orchestration      | 22%    | 5-6 hours      | 🟢 Mostly Covered|
-| Cloud Native Architecture    | 16%    | 4-5 hours      | 🟡 In Progress   |
-| Observability & Monitoring   | 8%     | 2-3 hours      | 🔴 Not Started   |
-| App Delivery & DevOps        | 8%     | 2-3 hours      | 🟢 Fully Covered |
-
----
-
-## 📘 Study Roadmap & Phases
-
-This study plan follows a logical progression aligned to exam weights. Each section builds on the previous one, creating a comprehensive understanding of cloud native concepts and Kubernetes.
+| Exam domain | Exam weight | Suggested study time |
+|---|---:|---:|
+| Kubernetes Fundamentals | 44% | 11–13 hours |
+| Container Orchestration | 28% | 7–8 hours |
+| Cloud Native Application Delivery | 16% | 4–5 hours |
+| Cloud Native Architecture | 12% | 3–4 hours |
 
 ---
 
-### Domain 0: Cloud Native Foundations (Start Here)
+## 📘 Study Roadmap
 
-Before diving into containers and Kubernetes, understand the mindset, architecture, and ecosystem that powers cloud native computing. This is your orientation—perfect for those new to this world.
+Start with [Introduction to Cloud Native Computing](./lessons/01-introduction-to-cloud-native.md). Its 30 minutes count toward Cloud Native Architecture. Then work through the four domains below. Use the links for each domain, then review the topics under **Still to cover**.
 
-✅ **Start here** (0.5 hour)  
-- [📄 Introduction to Cloud Native Computing](./lessons/01-introduction-to-cloud-native.md)
+### 1. Kubernetes Fundamentals (44%)
 
----
+Start with a container image. Follow it into a Pod and see how Kubernetes keeps the right number of Pods running.
 
-### Domain 1: Kubernetes Fundamentals (46%)
+- [Docker basics](https://iamachs.com/blog/docker/part-1-introduction-to-docker-core-concepts)
+- [How Docker works](https://iamachs.com/blog/docker/part-2-understanding-docker-architecture)
+- [Build your first Docker image](https://iamachs.com/blog/docker/part-3-creating-your-first-docker-image)
+- [How containerd and CRI-O run containers](https://iamachs.com/blog/docker/part-6-understanding-containerd-and-cri-o)
+- [Introduction to Kubernetes](https://iamachs.com/blog/kubernetes/part-1-introduction-journey-begins)
+- [Understanding Pods](https://iamachs.com/blog/kubernetes/part-2-pods-building-blocks)
+- [Understanding ReplicaSets](https://iamachs.com/blog/kubernetes/part-3-understanding-replicasets)
 
-🧠 Learn the architecture, control plane, core objects, API model, Services, scheduling, and YAML basics.
+**Still to cover**
 
-✅ **Start here** (10-12 hours)
-- [📄 Introduction to Kubernetes](https://www.iamachs.com/p/kubernetes/part-1-introduction-journey-begins/)
-- [📄 Understanding Kubernetes Pods](https://www.iamachs.com/p/kubernetes/part-2-pods-building-blocks/)
-- [📄 Understanding Kubernetes ReplicaSets](https://www.iamachs.com/p/kubernetes/part-3-understanding-replicasets/)
-- [📄 Kubernetes Networking: Pods, CNI, Overlay](https://www.iamachs.com/p/kubernetes-networking/part-1-demystifying-kubernetes-networking/)
+- Cluster administration, control plane components and the Kubernetes API
+- Namespaces, ConfigMaps and Secrets
+- How the scheduler assigns Pods to nodes
 
-🕐 Coming Soon:
-- Services & Discovery (ClusterIP, NodePort)
-- Namespaces, ConfigMaps, Secrets
-- Control Plane & Node components
-- API Server & Declarative YAML
-- Pod Scheduling Basics
+### 2. Container Orchestration (28%)
 
----
+Trace a request from a Service to a Pod. Work out what can block the connection and what happens to stored data when a container stops.
 
-### Domain 2: Container Orchestration (22%)
+- [Docker networking](https://iamachs.com/blog/docker/part-4-networking-fundamentals-for-containers)
+- [Docker volumes and storage](https://iamachs.com/blog/docker/part-5-understanding-docker-storage-and-volumes)
+- [Kubernetes networking, CNI and overlays](https://iamachs.com/blog/kubernetes-networking/part-1-demystifying-kubernetes-networking)
+- [How Kubernetes Services find Pods](https://iamachs.com/blog/kubernetes/part-4-kubernetes-services)
+- [Kubernetes network policies](https://iamachs.com/blog/kubernetes-networking/part-2-network-policies)
 
-🧠 Understand container runtimes, orchestration needs, persistent storage, basic security, and service networking.
+**Still to cover**
 
-✅ **Start here** (5-6 hours)
-- [📄 Docker: Friendly Intro to Containers](https://www.iamachs.com/p/docker/part-1-introduction-to-docker-core-concepts/)
-- [📄 Docker: How It Works Behind the Scenes](https://www.iamachs.com/p/docker/part-2-understanding-docker-architecture/)
-- [📄 Docker: From Code to Container](https://www.iamachs.com/p/docker/part-3-creating-your-first-docker-image/)
-- [📄 Docker Networking Fundamentals](https://www.iamachs.com/p/docker/part-4-networking-fundamentals-for-containers/)
-- [📄 Docker Volumes & Storage](https://www.iamachs.com/p/docker/part-5-understanding-docker-storage-and-volumes/)
-- [📄 containerd & CRI-O](https://www.iamachs.com/p/docker/part-6-understanding-containerd-and-cri-o/)
-- [📄 Kubernetes Network Policies](https://www.iamachs.com/p/kubernetes-networking/part-2-network-policies/)
+- Kubernetes security, including service accounts and role-based access control
+- Troubleshooting a Service that cannot reach its Pods
+- Persistent volumes and claims in Kubernetes
 
-🕐 Coming Soon:
-- Basic Kubernetes Security: Users, RBAC, ServiceAccounts
-- Service Mesh Basics
+### 3. Cloud Native Application Delivery (16%)
 
----
+Follow a release from a change in Git to a running application. Learn how to roll back a Deployment and how a GitOps controller responds to changes in the cluster.
 
-### Domain 3: Cloud Native Architecture (16%)
+- [Kubernetes Deployments, rollouts and rollbacks](https://iamachs.com/blog/kubernetes/part-6-kubernetes-deployments)
+- [GitOps Day 1 — What really is GitOps?](https://github.com/ahmedmuhi/GitOps-Days/blob/main/Day-1-What-really-is-GitOps.md)
+- [GitOps Day 2 — Build a self-healing system with Flux](https://github.com/ahmedmuhi/GitOps-Days/blob/main/Day-2-Building-Your-First-Self-Healing-System.md)
 
-🧠 Learn microservices, CNCF governance, open standards, autoscaling, and serverless basics.
+**Still to cover**
 
-✅ **Start here** (4-5 hours)
-- [📄 CNCF Cloud Native Definition](https://github.com/cncf/toc/blob/main/DEFINITION.md)
+- Continuous integration, continuous delivery and continuous deployment
+- Debugging a failed rollout using Pod events and application logs
 
-🕐 Coming Soon:
-- Cloud Native Mindset & Principles
-- CNCF Trail Map, CRI/CNI/OCI overview
-- Kubernetes Autoscaling (HPA)
-- Serverless & Azure Functions
+### 4. Cloud Native Architecture (12%)
 
----
+Read the [CNCF definition of cloud native](https://github.com/cncf/toc/blob/main/DEFINITION.md). Think about how teams build and operate these systems and how they know when something goes wrong.
 
-### Domain 4: Observability & Monitoring (8%)
+**Still to cover**
 
-🧠 Learn the observability stack: logs, metrics, traces, and Prometheus basics.
-
-🕐 Coming Soon (2-3 hours):
-- Observability vs. Monitoring
-- Intro to Prometheus
-- Cost Awareness in Kubernetes
-
----
-
-### Domain 5: App Delivery & DevOps (8%)
-
-🧠 Learn GitOps principles, CI/CD basics, and how apps get shipped in Kubernetes.
-
-✅ **Start here** (2-3 hours)
-- [📄 GitOps Days - Day 1: What Really Is GitOps?](https://github.com/ahmedmuhi/GitOps-Days/blob/main/Day-1-What-really-is-GitOps.md) - A comprehensive introduction to GitOps principles, workflows, and how it differs from traditional CI/CD
-- [📄 GitOps Days - Day 2: Build Your First Self-Healing System with Flux](https://github.com/ahmedmuhi/GitOps-Days/blob/main/Day-2-Building-Your-First-GitOps-Loop.md) - Hands-on experience with Flux, creating a GitOps workflow, and testing self-healing capabilities
-
-> 💡 **Why GitOps matters for KCNA**: GitOps represents the modern approach to Kubernetes deployments and appears prominently in the "App Delivery" domain of the exam. Understanding these principles will help you answer questions about deployment strategies, versioning, and automation.
-
-🕐 Additional Resources Coming Soon:
-- CI vs CD vs Continuous Deployment
-- Delivery Pipelines in Kubernetes
+- Observability and monitoring, including metrics, logs, traces and Prometheus
+- Cloud native principles and how projects fit into the CNCF ecosystem
+- How the cloud native community collaborates on open source projects
 
 ---
 
@@ -191,7 +150,7 @@ Many organizations now consider KCNA a valuable credential for entry-level cloud
 ## 👥 Join the Community
 
 Learning is better together! Connect with fellow KCNA candidates:
-- **Kubernetes**: [Kubernetes Slack](slack.k8s.io)
+- **Kubernetes**: [Kubernetes Slack](https://slack.k8s.io/)
 - **CNCF**: [CNCF Slack](https://slack.cncf.io/) - Join the #kubernetes-novice channel
 - **Study Group**: Share your progress on Twitter with #KCNAStudy
 
@@ -199,17 +158,16 @@ Learning is better together! Connect with fellow KCNA candidates:
 
 ## 🎁 Go Deeper
 
-Explore beyond the KCNA scope:
+For extra practice, explore service meshes, autoscaling, serverless computing and cost management. These two articles show how Cilium handles networking and observability in Kubernetes.
 
-- [Securing AKS with Cilium](https://www.iamachs.com/p/kubernetes-networking/part-4-aks-cilium-star-wars-demo/)
-- [eBPF, Cilium, and Observability](https://www.iamachs.com/p/kubernetes-networking/part-3-supercharge-with-cilium-ebpf/)
+- [Securing AKS with Cilium](https://iamachs.com/blog/kubernetes-networking/part-4-aks-cilium-star-wars-demo)
+- [eBPF, Cilium, and Observability](https://iamachs.com/blog/kubernetes-networking/part-3-supercharge-with-cilium-ebpf)
 
 ---
 
 ## 🤝 Contributing
 
-Found a typo? Have a better example or explanation?  
-Please contribute! See [`CONTRIBUTING.md`](#) (coming soon)
+Found an error or have a suggestion? [Open an issue](https://github.com/ahmedmuhi/kcna-study-guide/issues/new) and tell us which section you mean. We don’t accept external pull requests.
 
 ---
 
@@ -222,4 +180,4 @@ MIT – remix, adapt, and share freely to support more learners.
 ## ✉️ Connect
 
 Say hi or ask a question:  
-📫 [@ahmedmuhi01](https://x.com/ahmedmuhi01) | 🌐 [iamachs.com](https://www.iamachs.com)
+📫 [@ahmedmuhi01](https://x.com/ahmedmuhi01) | 🌐 [iamachs.com](https://iamachs.com)
